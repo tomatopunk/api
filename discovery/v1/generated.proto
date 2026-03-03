@@ -71,7 +71,10 @@ message Endpoint {
   // +optional
   optional string nodeName = 6;
 
-  // zone is the name of the Zone this endpoint exists in.
+  // zone is the name of the Zone this endpoint exists in. This should match
+  // the corresponding node label (topology.kubernetes.io/zone). When a node's
+  // zone or region labels are updated, the zone value in associated endpoints
+  // should be updated accordingly to maintain consistency.
   // +optional
   optional string zone = 7;
 

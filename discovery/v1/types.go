@@ -105,7 +105,10 @@ type Endpoint struct {
 	// with the EndpointSliceNodeName feature gate.
 	// +optional
 	NodeName *string `json:"nodeName,omitempty" protobuf:"bytes,6,opt,name=nodeName"`
-	// zone is the name of the Zone this endpoint exists in.
+	// zone is the name of the Zone this endpoint exists in. This should match
+	// the corresponding node label (topology.kubernetes.io/zone). When a node's
+	// zone or region labels are updated, the zone value in associated endpoints
+	// should be updated accordingly to maintain consistency.
 	// +optional
 	Zone *string `json:"zone,omitempty" protobuf:"bytes,7,opt,name=zone"`
 	// hints contains information associated with how an endpoint should be
